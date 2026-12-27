@@ -132,7 +132,10 @@ export interface LayoutResult {
   bounds: LayoutBounds;
 }
 
+export type LanguagePreference = "auto" | "en" | "zh";
+
 export interface SimpleMindSettings {
+  language: LanguagePreference;
   defaultTheme: ThemeId;
   defaultLayout: LayoutType;
   autoOpenFromFrontmatter: boolean;

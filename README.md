@@ -9,7 +9,7 @@
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/lang-简体中文-94A3B8" alt="简体中文"></a>
 </p>
 
-A free, open-source, Mubu-inspired mind map plugin for Obsidian. Write plain Markdown headings and lists, then switch to a live, interactive mind map with preset themes, split-view sync, and SVG/PNG export.
+A free, open-source mind map plugin for Obsidian. Write plain Markdown headings and lists, then switch to a live, interactive mind map with preset themes, split-view sync, and SVG/PNG export. Supports English and Simplified Chinese interfaces.
 
 ![Mind map preview](./docs/images/overview.png)
 
@@ -21,11 +21,11 @@ A free, open-source, Mubu-inspired mind map plugin for Obsidian. Write plain Mar
 
 - **Markdown-native**: Supports `#`–`######` headings, unordered/ordered lists, space/Tab indentation, and task lists (`- [ ]` / `- [x]`). Renders bold, italic, code, strikethrough, links, and wiki-link aliases while ignoring YAML frontmatter and fenced code blocks.
 - **Flexible preview**: Toggle in the current tab, open a live-synced split pane (200ms debounce), or add `mindmap: true` to frontmatter to auto-open as a mind map.
-- **2 layouts × 5 themes**: Logic chart (right-expanding) or balanced mind map, with Mubu Classic, Business Blue, Warm Paper, Minimal Mono, and Dark Night.
+- **2 layouts × 5 themes**: Logic chart (right-expanding) or balanced mind map, with Classic Blue, Business Blue, Warm Paper, Minimal Mono, and Dark Night.
 - **Interactive pure SVG**: No `<foreignObject>`; CJK-aware line wrapping, branch collapse/expand, pan/zoom, fit-to-view, and double-click a node to jump to its Markdown line.
 - **High-quality export**: Export standalone `.svg` or high-resolution `.png` at `1x` / `2x` / `3x`.
 
-> Note: The plugin UI is currently in Chinese; English labels in this README correspond to the on-screen buttons.
+> The plugin UI supports **English** and **简体中文**. It follows Obsidian's interface language by default and can be overridden in **Settings → Markdown Mind Map Settings → Language**.
 
 ## A Free, Open-Source Alternative to Legacy Mindmap Plugins
 
@@ -78,15 +78,15 @@ ln -s "$PWD" "<YourVault>/.obsidian/plugins/md-mind-map"
 
 | Action | How to do it |
 | --- | --- |
-| Toggle map ↔ Markdown in current tab | Command Palette: `切换脑图预览 / 返回 Markdown`, or `Cmd`/`Ctrl` + click the header mind map icon |
-| Open live split preview | Click the header mind map icon, or right-click a `.md` file → `在分栏中预览脑图` |
-| Edit source beside the map | Toolbar `编辑文档` (same tab) or `分栏编辑` (new split) |
+| Toggle map ↔ Markdown in current tab | Command Palette: `Toggle mind map preview / back to Markdown`, or `Cmd`/`Ctrl` + click the header mind map icon |
+| Open live split preview | Click the header mind map icon, or right-click a `.md` file → `Preview mind map in split` |
+| Edit source beside the map | Toolbar `Edit` (same tab) or `Split edit` (new split) |
 | Auto-open as mind map | Set `mindmap: true` in YAML frontmatter (toggleable in settings) |
 | Navigate & collapse | Scroll to zoom, drag canvas to pan, click branch badges to collapse, double-click a node to jump to its line |
 | Switch layout / theme | Center buttons in the map toolbar |
 | Export | Toolbar `SVG` / `PNG`, or Command Palette export commands |
 
-**Settings** (`Settings → Markdown Mind Map 设置`): default theme, default layout, frontmatter auto-open, PNG scale (`1x`/`2x`/`3x`), Tab width (`2`/`4` spaces), and Mubu-style Markdown list typography.
+**Settings** (`Settings → Markdown Mind Map Settings`): language (`Auto` / `English` / `简体中文`), default theme, default layout, frontmatter auto-open, PNG scale (`1x`/`2x`/`3x`), Tab width (`2`/`4` spaces), and compact outline list styling.
 
 ## Development
 

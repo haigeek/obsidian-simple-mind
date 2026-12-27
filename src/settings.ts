@@ -2,13 +2,16 @@ import {
   App,
   PluginSettingTab,
   Setting,
+  moment,
   type SettingDefinitionItem,
 } from "obsidian";
+import { setLanguage, t, themeLabel } from "./i18n";
 import { THEME_LIST } from "./themes/presets";
 import { SimpleMindSettings } from "./types";
 import type SimpleMindPlugin from "./main";
 
 export const DEFAULT_SETTINGS: SimpleMindSettings = {
+  language: "auto",
   defaultTheme: "mubu-classic",
   defaultLayout: "logic-right",
   autoOpenFromFrontmatter: true,
@@ -17,9 +20,18 @@ export const DEFAULT_SETTINGS: SimpleMindSettings = {
   enableMubuMarkdownStyle: true,
 };
 
-const THEME_OPTIONS: Record<string, string> = Object.fromEntries(
-  THEME_LIST.map((theme) => [theme.id, theme.name])
-);
+function getThemeOptions(): Record<string, string> {
+  return Object.fromEntries(
+    THEME_LIST.map((theme) => [theme.id, themeLabel(theme.id)])
+  );
+}
+
+function getLayoutOptions(): Record<string, string> {
+  return {
+    "logic-right": t("settings.layoutLogic"),
+    "mindmap-balanced": t("settings.layoutMindMap"),
+  };
+}
 
 export class SimpleMindSettingTab extends PluginSettingTab {
   plugin: SimpleMindPlugin;
@@ -36,31 +48,42 @@ export class SimpleMindSettingTab extends PluginSettingTab {
   override getSettingDefinitions(): SettingDefinitionItem[] {
     return [
       {
-        name: "默认主题",
-        desc: "打开脑图视图时默认使用的配色与样式主题。",
+        name: t("settings.language.name"),
+        desc: t("settings.language.desc"),
+        control: {
+          type: "dropdown",
+          key: "language",
+          options: {
+            auto: t("settings.langAuto"),
+            en: "English",
+            zh: "简体中文",
+          },
+          defaultValue: DEFAULT_SETTINGS.language,
+        },
+      },
+      {
+        name: t("settings.defaultTheme.name"),
+        desc: t("settings.defaultTheme.desc"),
         control: {
           type: "dropdown",
           key: "defaultTheme",
-          options: THEME_OPTIONS,
+          options: getThemeOptions(),
           defaultValue: DEFAULT_SETTINGS.defaultTheme,
         },
       },
       {
-        name: "默认布局",
-        desc: "打开脑图视图时默认使用的展开方向。",
+        name: t("settings.defaultLayout.name"),
+        desc: t("settings.defaultLayout.desc"),
         control: {
           type: "dropdown",
           key: "defaultLayout",
-          options: {
-            "logic-right": "逻辑图（向右展开）",
-            "mindmap-balanced": "思维导图（左右分布）",
-          },
+          options: getLayoutOptions(),
           defaultValue: DEFAULT_SETTINGS.defaultLayout,
         },
       },
       {
-        name: "Frontmatter 自动打开为脑图",
-        desc: "当 Markdown 顶部 YAML frontmatter 包含 mindmap: true 时，点击文件直接以脑图视图打开。",
+        name: t("settings.autoOpen.name"),
+        desc: t("settings.autoOpen.desc"),
         control: {
           type: "toggle",
           key: "autoOpenFromFrontmatter",
@@ -68,35 +91,35 @@ export class SimpleMindSettingTab extends PluginSettingTab {
         },
       },
       {
-        name: "PNG 导出清晰度",
-        desc: "导出 PNG 图片时的像素倍率（越高越清晰，文件也越大）。",
+        name: t("settings.pngScale.name"),
+        desc: t("settings.pngScale.desc"),
         control: {
           type: "dropdown",
           key: "exportPngScale",
           options: {
-            "1": "1x（标准）",
-            "2": "2x（高清推荐）",
-            "3": "3x（超清）",
+            "1": t("settings.scaleStandard"),
+            "2": t("settings.scaleHd"),
+            "3": t("settings.scaleUltra"),
           },
           defaultValue: "2",
         },
       },
       {
-        name: "Tab 缩进等效空格数",
-        desc: "解析列表缩进层级时，一个 Tab 字符按多少个空格计算。",
+        name: t("settings.tabSize.name"),
+        desc: t("settings.tabSize.desc"),
         control: {
           type: "dropdown",
           key: "tabSize",
           options: {
-            "2": "2 个空格",
-            "4": "4 个空格",
+            "2": t("settings.spaces", { n: "2" }),
+            "4": t("settings.spaces", { n: "4" }),
           },
           defaultValue: "4",
         },
       },
       {
-        name: "幕布风格 Markdown 列表排版",
-        desc: "收紧列表缩进宽度、优化圆点悬停光晕与竖向引导线，使 Markdown 编辑体验更贴近幕布（实时生效）。",
+        name: t("settings.compactLists.name"),
+        desc: t("settings.compactLists.desc"),
         control: {
           type: "toggle",
           key: "enableMubuMarkdownStyle",
@@ -128,6 +151,13 @@ export class SimpleMindSettingTab extends PluginSettingTab {
     if (key === "enableMubuMarkdownStyle") {
       this.plugin.applyMarkdownStyleClass();
     }
+    if (key === "language") {
+      setLanguage(this.plugin.settings.language, moment.locale());
+      // 语言切换后立即重绘声明式设置面板（旧版本无 update 方法则忽略）
+      if (typeof this.update === "function") {
+        this.update();
+      }
+    }
     await this.plugin.saveSettings();
   }
 
@@ -139,14 +169,32 @@ export class SimpleMindSettingTab extends PluginSettingTab {
     containerEl.empty();
 
     new Setting(containerEl)
-      .setName("Markdown Mind Map 设置")
+      .setName(t("settings.heading"))
       .setHeading();
 
     new Setting(containerEl)
-      .setName("默认主题")
-      .setDesc("打开脑图视图时默认使用的配色与样式主题。")
+      .setName(t("settings.language.name"))
+      .setDesc(t("settings.language.desc"))
       .addDropdown((dropdown) => {
-        for (const [id, label] of Object.entries(THEME_OPTIONS)) {
+        dropdown
+          .addOption("auto", t("settings.langAuto"))
+          .addOption("en", "English")
+          .addOption("zh", "简体中文")
+          .setValue(this.plugin.settings.language)
+          .onChange(async (value) => {
+            await this.setControlValue(
+              "language",
+              value
+            );
+            this.display();
+          });
+      });
+
+    new Setting(containerEl)
+      .setName(t("settings.defaultTheme.name"))
+      .setDesc(t("settings.defaultTheme.desc"))
+      .addDropdown((dropdown) => {
+        for (const [id, label] of Object.entries(getThemeOptions())) {
           dropdown.addOption(id, label);
         }
         dropdown
@@ -157,12 +205,13 @@ export class SimpleMindSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("默认布局")
-      .setDesc("打开脑图视图时默认使用的展开方向。")
+      .setName(t("settings.defaultLayout.name"))
+      .setDesc(t("settings.defaultLayout.desc"))
       .addDropdown((dropdown) => {
+        for (const [id, label] of Object.entries(getLayoutOptions())) {
+          dropdown.addOption(id, label);
+        }
         dropdown
-          .addOption("logic-right", "逻辑图（向右展开）")
-          .addOption("mindmap-balanced", "思维导图（左右分布）")
           .setValue(this.plugin.settings.defaultLayout)
           .onChange(async (value) => {
             await this.setControlValue("defaultLayout", value);
@@ -170,10 +219,8 @@ export class SimpleMindSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Frontmatter 自动打开为脑图")
-      .setDesc(
-        "当 Markdown 顶部 YAML frontmatter 包含 mindmap: true 时，点击文件直接以脑图视图打开。"
-      )
+      .setName(t("settings.autoOpen.name"))
+      .setDesc(t("settings.autoOpen.desc"))
       .addToggle((toggle) => {
         toggle
           .setValue(this.plugin.settings.autoOpenFromFrontmatter)
@@ -183,13 +230,13 @@ export class SimpleMindSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("PNG 导出清晰度")
-      .setDesc("导出 PNG 图片时的像素倍率（越高越清晰，文件也越大）。")
+      .setName(t("settings.pngScale.name"))
+      .setDesc(t("settings.pngScale.desc"))
       .addDropdown((dropdown) => {
         dropdown
-          .addOption("1", "1x（标准）")
-          .addOption("2", "2x（高清推荐）")
-          .addOption("3", "3x（超清）")
+          .addOption("1", t("settings.scaleStandard"))
+          .addOption("2", t("settings.scaleHd"))
+          .addOption("3", t("settings.scaleUltra"))
           .setValue(String(this.plugin.settings.exportPngScale))
           .onChange(async (value) => {
             await this.setControlValue("exportPngScale", value);
@@ -197,12 +244,12 @@ export class SimpleMindSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Tab 缩进等效空格数")
-      .setDesc("解析列表缩进层级时，一个 Tab 字符按多少个空格计算。")
+      .setName(t("settings.tabSize.name"))
+      .setDesc(t("settings.tabSize.desc"))
       .addDropdown((dropdown) => {
         dropdown
-          .addOption("2", "2 个空格")
-          .addOption("4", "4 个空格")
+          .addOption("2", t("settings.spaces", { n: "2" }))
+          .addOption("4", t("settings.spaces", { n: "4" }))
           .setValue(String(this.plugin.settings.tabSize))
           .onChange(async (value) => {
             await this.setControlValue("tabSize", value);
@@ -210,10 +257,8 @@ export class SimpleMindSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("幕布风格 Markdown 列表排版")
-      .setDesc(
-        "收紧列表缩进宽度、优化圆点悬停光晕与竖向引导线，使 Markdown 编辑体验更贴近幕布（实时生效）。"
-      )
+      .setName(t("settings.compactLists.name"))
+      .setDesc(t("settings.compactLists.desc"))
       .addToggle((toggle) => {
         toggle
           .setValue(this.plugin.settings.enableMubuMarkdownStyle)

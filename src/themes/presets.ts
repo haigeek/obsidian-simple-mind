@@ -16,7 +16,7 @@ export function hexToRgba(hex: string, alpha: number): string {
 export const THEME_PRESETS: Record<ThemeId, ThemeConfig> = {
   "mubu-classic": {
     id: "mubu-classic",
-    name: "幕布经典",
+    name: "Classic Blue",
     isDark: false,
     background: "#FFFFFF",
     fontFamily: BASE_FONT_FAMILY,
@@ -85,7 +85,7 @@ export const THEME_PRESETS: Record<ThemeId, ThemeConfig> = {
 
   "business-blue": {
     id: "business-blue",
-    name: "商务蓝",
+    name: "Business Blue",
     isDark: false,
     background: "#F8FAFC",
     fontFamily: BASE_FONT_FAMILY,
@@ -153,7 +153,7 @@ export const THEME_PRESETS: Record<ThemeId, ThemeConfig> = {
 
   "warm-paper": {
     id: "warm-paper",
-    name: "暖纸",
+    name: "Warm Paper",
     isDark: false,
     background: "#FAF6F0",
     fontFamily: BASE_FONT_FAMILY,
@@ -222,7 +222,7 @@ export const THEME_PRESETS: Record<ThemeId, ThemeConfig> = {
 
   "minimal-mono": {
     id: "minimal-mono",
-    name: "极简黑白",
+    name: "Minimal Mono",
     isDark: false,
     background: "#FFFFFF",
     fontFamily: BASE_FONT_FAMILY,
@@ -290,7 +290,7 @@ export const THEME_PRESETS: Record<ThemeId, ThemeConfig> = {
 
   "dark-night": {
     id: "dark-night",
-    name: "暗夜",
+    name: "Dark Night",
     isDark: true,
     background: "#111827",
     fontFamily: BASE_FONT_FAMILY,

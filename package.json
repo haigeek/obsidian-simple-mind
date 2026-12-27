@@ -1,7 +1,7 @@
 {
   "name": "md-mind-map",
   "version": "0.1.2",
-  "description": "Mubu-inspired Markdown-first mind map preview plugin for Obsidian.",
+  "description": "Markdown-first mind map preview plugin for Obsidian with themes and SVG/PNG export.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
@@ -14,7 +14,7 @@
     "obsidian",
     "mindmap",
     "markdown",
-    "mubu",
+    "outline",
     "svg"
   ],
   "license": "MIT",

@@ -6,8 +6,10 @@ import {
   TAbstractFile,
   TFile,
   WorkspaceLeaf,
+  moment,
   setIcon,
 } from "obsidian";
+import { setLanguage, t } from "./i18n";
 import { DEFAULT_SETTINGS, SimpleMindSettingTab } from "./settings";
 import { SimpleMindSettings } from "./types";
 import { MindMapView, VIEW_TYPE_MINDMAP } from "./views/MindMapView";
@@ -21,6 +23,7 @@ export default class SimpleMindPlugin extends Plugin {
 
   async onload(): Promise<void> {
     await this.loadSettings();
+    setLanguage(this.settings.language, moment.locale());
     this.applyMarkdownStyleClass();
 
     // Register custom mind map view (never hijack .md default extension)
@@ -34,7 +37,7 @@ export default class SimpleMindPlugin extends Plugin {
     // Register Command Palette commands
     this.addCommand({
       id: "toggle-mindmap-view",
-      name: "切换脑图预览 / 返回 Markdown",
+      name: t("cmd.toggle"),
       checkCallback: (checking) => {
         const mmView = this.app.workspace.getActiveViewOfType(MindMapView);
         if (mmView && mmView.file) {
@@ -56,7 +59,7 @@ export default class SimpleMindPlugin extends Plugin {
 
     this.addCommand({
       id: "open-mindmap-split",
-      name: "在分栏中打开脑图预览",
+      name: t("cmd.openSplit"),
       checkCallback: (checking) => {
         const file = this.getActiveMarkdownFile();
         if (!file) return false;
@@ -69,7 +72,7 @@ export default class SimpleMindPlugin extends Plugin {
 
     this.addCommand({
       id: "export-mindmap-svg",
-      name: "导出当前脑图为 SVG",
+      name: t("cmd.exportSvg"),
       checkCallback: (checking) => {
         const view = this.app.workspace.getActiveViewOfType(MindMapView);
         if (!view) return false;
@@ -82,7 +85,7 @@ export default class SimpleMindPlugin extends Plugin {
 
     this.addCommand({
       id: "export-mindmap-png",
-      name: "导出当前脑图为 PNG",
+      name: t("cmd.exportPng"),
       checkCallback: (checking) => {
         const view = this.app.workspace.getActiveViewOfType(MindMapView);
         if (!view) return false;
@@ -101,7 +104,7 @@ export default class SimpleMindPlugin extends Plugin {
           if (!(file instanceof TFile) || file.extension !== "md") return;
           menu.addItem((item) => {
             item
-              .setTitle("预览为脑图")
+              .setTitle(t("menu.preview"))
               .setIcon("git-fork")
               .onClick(() => {
                 void this.openFileAsMindMap(file, "replace");
@@ -109,7 +112,7 @@ export default class SimpleMindPlugin extends Plugin {
           });
           menu.addItem((item) => {
             item
-              .setTitle("在分栏中预览脑图")
+              .setTitle(t("menu.splitPreview"))
               .setIcon("columns-2")
               .onClick(() => {
                 void this.openFileAsMindMap(file, "split");
@@ -344,8 +347,8 @@ export default class SimpleMindPlugin extends Plugin {
         cls: `clickable-icon view-action ${HEADER_ACTION_CLASS}`,
         attr: {
           type: "button",
-          "aria-label": "分栏预览脑图",
-          title: "分栏预览脑图 (按住 Cmd/Ctrl 单页切换)",
+          "aria-label": t("header.preview"),
+          title: t("header.previewTip"),
         },
       });
       setIcon(btn, "git-fork");
@@ -355,7 +358,7 @@ export default class SimpleMindPlugin extends Plugin {
         e.stopPropagation();
         const file = view.file;
         if (!file) {
-          new Notice("请先打开一个 Markdown 文件");
+          new Notice(t("notice.openMdFirst"));
           return;
         }
         const mode = e.metaKey || e.ctrlKey ? "replace" : "split";

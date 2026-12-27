@@ -6,6 +6,7 @@ import {
   WorkspaceLeaf,
   setIcon,
 } from "obsidian";
+import { t, themeLabel } from "../i18n";
 import { exportMindMapPng, exportMindMapSvg } from "../export/exporter";
 import { computeMindMapLayout } from "../layout/mindMapLayout";
 import { CanvasTextMeasurer } from "../layout/textMeasure";
@@ -65,7 +66,9 @@ export class MindMapView extends FileView {
   }
 
   getDisplayText(): string {
-    return this.file ? `${this.file.basename} (脑图)` : "Markdown Mind Map";
+    return this.file
+      ? t("view.tabTitle", { name: this.file.basename })
+      : "Markdown Mind Map";
   }
 
   getIcon(): string {
@@ -107,7 +110,7 @@ export class MindMapView extends FileView {
     this.contentEl.addClass("sm-view-content");
 
     // Quick header action to switch back to Markdown editing
-    this.addAction("pencil", "编辑 Markdown 文档", () => {
+    this.addAction("pencil", t("view.editMarkdown"), () => {
       if (this.file) {
         void this.plugin.switchMindMapLeafToMarkdown(this.leaf, this.file);
       }
@@ -229,7 +232,7 @@ export class MindMapView extends FileView {
     });
 
     // Edit in same tab
-    const editBtn = this.createToolbarButton(editGroup, "pencil", "编辑文档");
+    const editBtn = this.createToolbarButton(editGroup, "pencil", t("view.editDocument"));
     editBtn.addEventListener("click", () => {
       if (this.file) {
         void this.plugin.switchMindMapLeafToMarkdown(this.leaf, this.file);
@@ -240,7 +243,7 @@ export class MindMapView extends FileView {
     const splitBtn = this.createToolbarButton(
       editGroup,
       "columns-2",
-      "分栏编辑"
+      t("view.splitEdit")
     );
     splitBtn.addEventListener("click", () => {
       if (this.file) {
@@ -251,7 +254,7 @@ export class MindMapView extends FileView {
     // Layout toggle button
     const layoutBtn = styleGroup.createEl("button", {
       cls: "sm-toolbar-btn",
-      attr: { type: "button", title: "切换布局：逻辑图 / 思维导图" },
+      attr: { type: "button", title: t("view.layoutTitle") },
     });
     const layoutIcon = layoutBtn.createSpan({ cls: "sm-btn-icon" });
     setIcon(layoutIcon, "layout-list");
@@ -270,7 +273,7 @@ export class MindMapView extends FileView {
     // Custom theme picker trigger button
     const themeTrigger = styleGroup.createEl("button", {
       cls: "sm-toolbar-btn sm-theme-trigger",
-      attr: { type: "button", title: "选择预设主题" },
+      attr: { type: "button", title: t("view.themeTitle") },
     });
     this.themeSwatchEl = themeTrigger.createSpan({
       cls: "sm-theme-trigger-dot",
@@ -286,7 +289,7 @@ export class MindMapView extends FileView {
 
     // Mount popover on container root so toolbar layout never clips it
     const popover = parent.createDiv({ cls: "sm-theme-popover" });
-    popover.createDiv({ cls: "sm-theme-popover-title", text: "预设主题" });
+    popover.createDiv({ cls: "sm-theme-popover-title", text: t("view.themesHeading") });
 
     for (const theme of THEME_LIST) {
       const optionBtn = popover.createEl("button", {
@@ -307,10 +310,10 @@ export class MindMapView extends FileView {
       }
 
       const info = optionBtn.createDiv({ cls: "sm-theme-option-info" });
-      info.createDiv({ cls: "sm-theme-option-name", text: theme.name });
+      info.createDiv({ cls: "sm-theme-option-name", text: themeLabel(theme.id) });
       const meta =
-        (theme.edgeStyle === "bezier" ? "曲线" : "折线") +
-        (theme.isDark ? " · 暗色" : "");
+        (theme.edgeStyle === "bezier" ? t("edge.bezier") : t("edge.polyline")) +
+        (theme.isDark ? t("edge.dark") : "");
       info.createDiv({ cls: "sm-theme-option-meta", text: meta });
 
       const checkEl = optionBtn.createSpan({ cls: "sm-theme-check" });
@@ -333,7 +336,7 @@ export class MindMapView extends FileView {
       exportGroup,
       "file-code",
       "SVG",
-      "导出为 SVG 矢量图"
+      t("view.exportSvgTip")
     );
     svgBtn.addEventListener("click", () => {
       this.exportSvg();
@@ -344,7 +347,7 @@ export class MindMapView extends FileView {
       exportGroup,
       "image",
       "PNG",
-      "导出为高清 PNG 图片"
+      t("view.exportPngTip")
     );
     pngBtn.addEventListener("click", () => {
       void this.exportPng();
@@ -358,14 +361,14 @@ export class MindMapView extends FileView {
       zoomBar,
       "maximize-2",
       "",
-      "自适应居中"
+      t("view.fit")
     );
     fitBtn.addEventListener("click", () => {
       this.viewportController.fitToView();
     });
 
     // Zoom out
-    const zoomOutBtn = this.createToolbarButton(zoomBar, "minus", "", "缩小");
+    const zoomOutBtn = this.createToolbarButton(zoomBar, "minus", "", t("view.zoomOut"));
     zoomOutBtn.addEventListener("click", () => {
       this.viewportController.zoomBy(0.8);
     });
@@ -374,7 +377,7 @@ export class MindMapView extends FileView {
     const zoomLabel = zoomBar.createSpan({
       cls: "sm-zoom-label",
       text: "100%",
-      attr: { title: "点击自适应居中" },
+      attr: { title: t("view.zoomLabelTip") },
     });
     zoomLabel.addEventListener("click", () => {
       this.viewportController.fitToView();
@@ -382,7 +385,7 @@ export class MindMapView extends FileView {
     this.zoomLabelEl = zoomLabel;
 
     // Zoom in
-    const zoomInBtn = this.createToolbarButton(zoomBar, "plus", "", "放大");
+    const zoomInBtn = this.createToolbarButton(zoomBar, "plus", "", t("view.zoomIn"));
     zoomInBtn.addEventListener("click", () => {
       this.viewportController.zoomBy(1.25);
     });
@@ -394,7 +397,7 @@ export class MindMapView extends FileView {
       zoomBar,
       "unfold-vertical",
       "",
-      "全部展开"
+      t("view.expandAll")
     );
     expandAllBtn.addEventListener("click", () => {
       this.collapsedIds.clear();
@@ -406,7 +409,7 @@ export class MindMapView extends FileView {
       zoomBar,
       "fold-vertical",
       "",
-      "折叠至一级"
+      t("view.collapseL1")
     );
     collapseL1Btn.addEventListener("click", () => {
       this.collapseToLevel1();
@@ -471,12 +474,14 @@ export class MindMapView extends FileView {
       const labelEl = this.layoutBtnEl.querySelector(".sm-btn-label");
       if (labelEl) {
         labelEl.textContent =
-          this.layoutType === "logic-right" ? "逻辑图" : "思维导图";
+          this.layoutType === "logic-right"
+            ? t("view.layoutLogic")
+            : t("view.layoutMindMap");
       }
     }
     const activeTheme = getThemePreset(this.themeId);
     if (this.themeLabelEl) {
-      this.themeLabelEl.textContent = activeTheme.name;
+      this.themeLabelEl.textContent = themeLabel(this.themeId);
     }
     if (this.themeSwatchEl) {
       this.themeSwatchEl.style.backgroundColor = activeTheme.root.fill;
@@ -611,23 +616,23 @@ export class MindMapView extends FileView {
 
   exportSvg(): void {
     if (!this.lastLayout) {
-      new Notice("当前没有可导出的脑图内容");
+      new Notice(t("notice.noContent"));
       return;
     }
     const theme = getThemePreset(this.themeId);
     const name = this.file?.basename ?? "mindmap";
     try {
       exportMindMapSvg(this.lastLayout, theme, name);
-      new Notice(`已导出 SVG：${name}.svg`);
+      new Notice(t("notice.exportedSvg", { name: `${name}.svg` }));
     } catch (err) {
       console.error("[Markdown Mind Map] SVG export failed", err);
-      new Notice("导出 SVG 失败，请查看控制台日志");
+      new Notice(t("notice.exportSvgFailed"));
     }
   }
 
   async exportPng(): Promise<void> {
     if (!this.lastLayout) {
-      new Notice("当前没有可导出的脑图内容");
+      new Notice(t("notice.noContent"));
       return;
     }
     const theme = getThemePreset(this.themeId);
@@ -639,10 +644,10 @@ export class MindMapView extends FileView {
         name,
         this.plugin.settings.exportPngScale
       );
-      new Notice(`已导出 PNG：${name}.png`);
+      new Notice(t("notice.exportedPng", { name: `${name}.png` }));
     } catch (err) {
       console.error("[Markdown Mind Map] PNG export failed", err);
-      new Notice("导出 PNG 失败，请查看控制台日志");
+      new Notice(t("notice.exportPngFailed"));
     }
   }
 }

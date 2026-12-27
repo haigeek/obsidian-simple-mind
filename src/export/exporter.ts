@@ -67,7 +67,7 @@ export async function exportMindMapPng(
   const img = await new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("无法将脑图 SVG 渲染为图片"));
+    image.onerror = () => reject(new Error("Failed to render mind map SVG"));
     image.src = dataUrl;
   });
 
@@ -77,7 +77,7 @@ export async function exportMindMapPng(
 
   const ctx = canvas.getContext("2d");
   if (!ctx) {
-    throw new Error("无法创建 Canvas 2D 上下文");
+    throw new Error("Failed to create 2D canvas context");
   }
 
   ctx.fillStyle = theme.background;
@@ -90,7 +90,7 @@ export async function exportMindMapPng(
       if (result) {
         resolve(result);
       } else {
-        reject(new Error("PNG 编码失败"));
+        reject(new Error("PNG encoding failed"));
       }
     }, "image/png");
   });
