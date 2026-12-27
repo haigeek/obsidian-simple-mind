@@ -24,7 +24,7 @@ export class SimpleMindSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl("h2", { text: "Simple Mind 设置" });
+    containerEl.createEl("h2", { text: "MindFold 设置" });
 
     new Setting(containerEl)
       .setName("默认主题")

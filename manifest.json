@@ -1,9 +1,10 @@
 {
-  "id": "obsidian-simple-mind",
-  "name": "Simple Mind",
+  "id": "mindfold",
+  "name": "MindFold",
   "version": "0.1.0",
   "minAppVersion": "1.5.0",
-  "description": "Mubu-inspired Markdown-first mind map preview with preset themes and SVG/PNG export.",
-  "author": "Simple Mind",
+  "description": "Turn Markdown headings and lists into interactive mind maps with preset themes, split-view sync, and SVG/PNG export.",
+  "author": "haigeek",
+  "authorUrl": "https://github.com/haigeek",
   "isDesktopOnly": false
 }
