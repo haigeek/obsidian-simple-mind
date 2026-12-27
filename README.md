@@ -1,4 +1,4 @@
-# MindFold
+# Markdown Mind Map
 
 [![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](manifest.json)
 [![Obsidian](https://img.shields.io/badge/Obsidian-1.5.0%2B-7C3AED.svg)](https://obsidian.md)
@@ -9,7 +9,7 @@
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/lang-简体中文-94A3B8" alt="简体中文"></a>
 </p>
 
-A lightweight, Mubu-inspired mind map plugin for Obsidian. Write plain Markdown headings and lists, then switch to a live, interactive mind map with preset themes, split-view sync, and SVG/PNG export.
+A free, open-source, Mubu-inspired mind map plugin for Obsidian. Write plain Markdown headings and lists, then switch to a live, interactive mind map with preset themes, split-view sync, and SVG/PNG export.
 
 ![Mind map preview](./docs/images/overview.png)
 
@@ -26,6 +26,15 @@ A lightweight, Mubu-inspired mind map plugin for Obsidian. Write plain Markdown 
 - **High-quality export**: Export standalone `.svg` or high-resolution `.png` at `1x` / `2x` / `3x`.
 
 > Note: The plugin UI is currently in Chinese; English labels in this README correspond to the on-screen buttons.
+
+## A Free, Open-Source Alternative to Legacy Mindmap Plugins
+
+Many Obsidian users look for alternatives to classic mind map plugins that have stopped receiving updates or put full features behind a paid membership. **Markdown Mind Map** is a free, open-source (MIT), actively maintained mindmap plugin built around plain Markdown—no account required, no paywall, no vendor lock-in.
+
+- **Looking for a `Mind Map` (Markmap-based) alternative?** Several Markmap-style viewers have gone years without a release. Here you just write standard Markdown headings and lists and preview them instantly.
+- **Looking for alternatives to `Enhancing Mindmap` or `Simple mind map`?** Get Markdown-outline editing, real-time split-pane sync, collapsible branches, 5 themes, and standalone SVG / high-DPI PNG export completely free.
+
+*Disclaimer: This is an independent open-source project and is not affiliated with, sponsored by, or endorsed by the authors of Mind Map (lynchjames), Enhancing Mindmap (MarkMind), or Simple mind map (wanglin2). All plugin names and trademarks belong to their respective owners.*
 
 ## Markdown Example
 
@@ -48,13 +57,13 @@ mindmap: true
 
 ## Installation
 
-Requires **Obsidian 1.5.0+**. Once listed on the Obsidian Community Plugins directory, you can install **MindFold** directly from **Settings → Community plugins**.
+Requires **Obsidian 1.5.0+**. Once listed on the Obsidian Community Plugins directory, you can install **Markdown Mind Map** directly from **Settings → Community plugins**.
 
 ### Manual installation
 
 1. Download `main.js`, `manifest.json`, and `styles.css` from a [GitHub Release](https://github.com/haigeek/obsidian-simple-mind/releases) (or build from source below).
-2. Put them into `<YourVault>/.obsidian/plugins/mindfold/`.
-3. Reload plugins in Obsidian and enable **MindFold**.
+2. Put them into `<YourVault>/.obsidian/plugins/md-mind-map/`.
+3. Reload plugins in Obsidian and enable **Markdown Mind Map**.
 
 ### Build from source
 
@@ -62,7 +71,7 @@ Requires **Obsidian 1.5.0+**. Once listed on the Obsidian Community Plugins dire
 git clone https://github.com/haigeek/obsidian-simple-mind.git
 cd obsidian-simple-mind
 npm install && npm run build
-ln -s "$PWD" "<YourVault>/.obsidian/plugins/mindfold"
+ln -s "$PWD" "<YourVault>/.obsidian/plugins/md-mind-map"
 ```
 
 ## Usage
@@ -77,7 +86,7 @@ ln -s "$PWD" "<YourVault>/.obsidian/plugins/mindfold"
 | Switch layout / theme | Center buttons in the map toolbar |
 | Export | Toolbar `SVG` / `PNG`, or Command Palette export commands |
 
-**Settings** (`Settings → MindFold 设置`): default theme, default layout, frontmatter auto-open, PNG scale (`1x`/`2x`/`3x`), Tab width (`2`/`4` spaces), and Mubu-style Markdown list typography.
+**Settings** (`Settings → Markdown Mind Map 设置`): default theme, default layout, frontmatter auto-open, PNG scale (`1x`/`2x`/`3x`), Tab width (`2`/`4` spaces), and Mubu-style Markdown list typography.
 
 ## Development
 

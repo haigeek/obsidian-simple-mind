@@ -1,9 +1,9 @@
 {
-  "id": "mindfold",
-  "name": "MindFold",
+  "id": "md-mind-map",
+  "name": "Markdown Mind Map",
   "version": "0.1.0",
   "minAppVersion": "1.5.0",
-  "description": "Turn Markdown headings and lists into interactive mind maps with preset themes, split-view sync, and SVG/PNG export.",
+  "description": "Turn Markdown outlines into interactive mind maps. A free, open-source mindmap viewer and editor with live sync, themes, and SVG/PNG export.",
   "author": "haigeek",
   "authorUrl": "https://github.com/haigeek",
   "isDesktopOnly": false

@@ -1,4 +1,4 @@
-# MindFold
+# Markdown Mind Map
 
 [![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](manifest.json)
 [![Obsidian](https://img.shields.io/badge/Obsidian-1.5.0%2B-7C3AED.svg)](https://obsidian.md)
@@ -9,7 +9,7 @@
   <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/lang-简体中文-2563EB" alt="简体中文"></a>
 </p>
 
-一款轻量、类似「幕布」交互的 Obsidian 思维导图插件。直接编写普通 Markdown 标题与列表，一键切换为可交互的思维导图，支持分栏实时联动、预设主题与 SVG/PNG 导出。
+一款免费开源、类似「幕布」交互的 Obsidian 思维导图插件。直接编写普通 Markdown 标题与列表，一键切换为可交互的思维导图，支持分栏实时联动、预设主题与 SVG/PNG 导出。
 
 ![脑图预览](./docs/images/overview.png)
 
@@ -24,6 +24,15 @@
 - **2 种布局 × 5 套主题**：逻辑图（向右）/ 思维导图（左右均衡），内置幕布经典、商务蓝、暖纸、极简黑白、暗夜。
 - **纯 SVG 交互引擎**：无 `<foreignObject>`，中英文自动换行，支持分支折叠/展开、平移缩放、自适应居中，双击节点跳转对应 Markdown 行。
 - **高清导出**：导出独立 `.svg` 矢量图，或 `1x` / `2x` / `3x` 高清 `.png` 图片。
+
+## 免费开源平替：替代停更或收费的思维导图插件
+
+不少经典的 Obsidian 思维导图插件后来逐渐停止维护，或将完整功能转为会员/付费订阅。**Markdown Mind Map** 是一个免费、开源（MIT）、持续维护的 `mindmap` 插件，直接用普通 Markdown 大纲生成脑图——无需登录账号、没有付费墙、数据不被专有格式绑定。
+
+- **想找 `Mind Map`（基于 Markmap 的老牌插件）的替代品？** 不少基于 Markmap 预览的老插件已经多年没有正式版更新；在这里直接写 Markdown 标题和列表就能实时渲染脑图。
+- **在找 `Enhancing Mindmap` 或 `Simple mind map`（思绪思维导图）的免费平替？** Markdown 大纲编辑、分栏实时联动、节点折叠、5 套预设主题和高清 SVG/PNG 导出全部免费开放。
+
+*免责声明：本项目为独立开源插件，与上述插件作者（lynchjames、MarkMind、wanglin2）不存在任何隶属、赞助或官方合作关系，相关插件名称与商标归各自所有者所有。*
 
 ## Markdown 示例
 
@@ -46,13 +55,13 @@ mindmap: true
 
 ## 安装
 
-要求 **Obsidian 1.5.0+**。未来上架 Obsidian 官方社区插件市场后，可在 **设置 → 第三方插件** 中直接搜索 **MindFold** 安装。
+要求 **Obsidian 1.5.0+**。上架 Obsidian 官方社区插件市场后，可在 **设置 → 第三方插件** 中直接搜索 **Markdown Mind Map** 安装。
 
 ### 手动安装
 
 1. 从 [GitHub Releases](https://github.com/haigeek/obsidian-simple-mind/releases) 下载 `main.js`、`manifest.json` 和 `styles.css`（或按下方命令自行构建）。
-2. 放入 `<你的仓库>/.obsidian/plugins/mindfold/` 目录。
-3. 在 Obsidian 中重新加载第三方插件并启用 **MindFold**。
+2. 放入 `<你的仓库>/.obsidian/plugins/md-mind-map/` 目录。
+3. 在 Obsidian 中重新加载第三方插件并启用 **Markdown Mind Map**。
 
 ### 源码构建
 
@@ -60,7 +69,7 @@ mindmap: true
 git clone https://github.com/haigeek/obsidian-simple-mind.git
 cd obsidian-simple-mind
 npm install && npm run build
-ln -s "$PWD" "<你的仓库>/.obsidian/plugins/mindfold"
+ln -s "$PWD" "<你的仓库>/.obsidian/plugins/md-mind-map"
 ```
 
 ## 使用说明
@@ -75,7 +84,7 @@ ln -s "$PWD" "<你的仓库>/.obsidian/plugins/mindfold"
 | 切换布局 / 主题 | 脑图顶部工具栏中间按钮 |
 | 导出图片 | 工具栏 `SVG` / `PNG` 按钮，或命令面板导出命令 |
 
-**设置项**（设置 → MindFold 设置）：默认主题、默认布局、Frontmatter 自动打开、PNG 导出清晰度（`1x`/`2x`/`3x`）、Tab 等效空格数（`2`/`4`）、幕布风格列表排版。
+**设置项**（设置 → Markdown Mind Map 设置）：默认主题、默认布局、Frontmatter 自动打开、PNG 导出清晰度（`1x`/`2x`/`3x`）、Tab 等效空格数（`2`/`4`）、幕布风格列表排版。
 
 ## 开发
 

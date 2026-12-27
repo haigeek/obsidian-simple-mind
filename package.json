@@ -1,5 +1,5 @@
 {
-  "name": "mindfold",
+  "name": "md-mind-map",
   "version": "0.1.0",
   "description": "Mubu-inspired Markdown-first mind map preview plugin for Obsidian.",
   "main": "main.js",

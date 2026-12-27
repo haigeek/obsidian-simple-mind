@@ -13,9 +13,9 @@
 
 | 检查项 | 官方要求 | 本仓库现状 |
 | --- | --- | --- |
-| `manifest.json` → `id` | 只能包含小写字母和连字符；**不能包含 `obsidian`**；不能以 `plugin` 结尾；全市场唯一；发布后不可修改 | 已从违规的 `obsidian-simple-mind` 改为 `mindfold`（已核对未占用） |
-| `manifest.json` → `name` | 英文 Basic Latin 字符，简洁、**全市场唯一**；不能含 `Obsidian` 或 `Plugin` | 原名称 `Simple Mind` 已被 `fickit/simple-mind` 占用，已改为 `MindFold`（已核对未占用） |
-| `manifest.json` → `description` | 不超过 250 字符，以句号 `.` 结尾，无 emoji，建议以动词开头 | `Turn Markdown headings and lists into interactive mind maps...` |
+| `manifest.json` → `id` | 只能包含小写字母和连字符；**不能包含 `obsidian`**；不能以 `plugin` 结尾；全市场唯一；发布后不可修改 | 当前为 `md-mind-map`（注意：`obsidian-simple-mind` 含 `obsidian` 违规，`markdown-mind-map` 已被 `studio-komplex` 占用；本地插件目录名需同步用 `md-mind-map`） |
+| `manifest.json` → `name` | 英文 Basic Latin 字符，简洁、**全市场唯一**；不能含 `Obsidian` 或 `Plugin` | 当前为 `Markdown Mind Map`（`Simple Mind` 和 `Markdown Mindmap` 均已被占用，故使用带空格的 `Markdown Mind Map`） |
+| `manifest.json` → `description` | 不超过 250 字符，以句号 `.` 结尾，无 emoji，建议以动词开头 | `Turn Markdown outlines into interactive mind maps...`（同时覆盖 `mind maps` 与连写 `mindmap` 关键词） |
 | `version` | 严格语义化版本 `x.y.z` | `0.1.0` |
 | `versions.json` | 记录插件版本与 `minAppVersion` 的映射 | 已包含 `"0.1.0": "1.5.0"` |
 | 仓库文件 | 根目录必须有英文 `README.md`、`LICENSE`、`manifest.json` | 已具备（`README.md` 默认英文） |

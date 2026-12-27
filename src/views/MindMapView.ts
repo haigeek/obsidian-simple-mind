@@ -65,7 +65,7 @@ export class MindMapView extends FileView {
   }
 
   getDisplayText(): string {
-    return this.file ? `${this.file.basename} (脑图)` : "MindFold";
+    return this.file ? `${this.file.basename} (脑图)` : "Markdown Mind Map";
   }
 
   getIcon(): string {
@@ -620,7 +620,7 @@ export class MindMapView extends FileView {
       exportMindMapSvg(this.lastLayout, theme, name);
       new Notice(`已导出 SVG：${name}.svg`);
     } catch (err) {
-      console.error("[MindFold] SVG export failed", err);
+      console.error("[Markdown Mind Map] SVG export failed", err);
       new Notice("导出 SVG 失败，请查看控制台日志");
     }
   }
@@ -641,7 +641,7 @@ export class MindMapView extends FileView {
       );
       new Notice(`已导出 PNG：${name}.png`);
     } catch (err) {
-      console.error("[MindFold] PNG export failed", err);
+      console.error("[Markdown Mind Map] PNG export failed", err);
       new Notice("导出 PNG 失败，请查看控制台日志");
     }
   }
