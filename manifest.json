@@ -1,7 +1,7 @@
 {
   "id": "md-mind-map",
   "name": "Markdown Mind Map",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "minAppVersion": "1.5.0",
   "description": "Turn Markdown outlines into interactive mind maps. A free, open-source mindmap viewer and editor with live sync, themes, and SVG/PNG export.",
   "author": "haigeek",
