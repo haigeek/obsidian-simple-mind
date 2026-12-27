@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-simple-mind",
+  "name": "Simple Mind",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Mubu-inspired Markdown-first mind map preview with preset themes and SVG/PNG export.",
+  "author": "Simple Mind",
+  "isDesktopOnly": false
+}
