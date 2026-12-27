@@ -53,7 +53,8 @@ git push origin main
 git push origin 0.1.0
 
 # 方式 2（以后每次发新版）：用 npm version 自动同步 package.json / manifest.json / versions.json
-# npm version patch   # 或 npm version 1.0.0（会自动 commit 并生成同名 tag）
+# 仓库根目录的 .npmrc 已配置 tag-version-prefix=（空），生成的 tag 不会带 v 前缀
+# npm version patch   # 或 npm version 1.0.0（会自动 commit 并生成不带 v 的同名 tag）
 # git push origin main --follow-tags
 ```
 
