@@ -1,8 +1,8 @@
 /* Obsidian Simple Mind Plugin Styles */
 
-.sm-view-content {
-  padding: 0 !important;
-  margin: 0 !important;
+.workspace-leaf .view-content.sm-view-content {
+  padding: 0;
+  margin: 0;
   height: 100%;
   width: 100%;
   overflow: hidden;
@@ -503,18 +503,18 @@ body.sm-mubu-markdown {
 }
 
 /* Compact Live Preview list indentation while keeping CM6 caret aligned */
-body.sm-mubu-markdown .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line {
-  tab-size: 2 !important;
-  -moz-tab-size: 2 !important;
+body.sm-mubu-markdown .workspace .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line {
+  tab-size: 2;
+  -moz-tab-size: 2;
   padding-top: 2px;
   padding-bottom: 2px;
   line-height: 1.62;
 }
 
-body.sm-mubu-markdown .markdown-source-view.mod-cm6 .cm-hmd-list-indent,
-body.sm-mubu-markdown .markdown-source-view.mod-cm6 .cm-hmd-list-indent .cm-indent {
-  tab-size: 2 !important;
-  -moz-tab-size: 2 !important;
+body.sm-mubu-markdown .workspace .markdown-source-view.mod-cm6 .cm-hmd-list-indent,
+body.sm-mubu-markdown .workspace .markdown-source-view.mod-cm6 .cm-hmd-list-indent .cm-indent {
+  tab-size: 2;
+  -moz-tab-size: 2;
 }
 
 /* Mubu-style bullets with soft hover halo (compatible with obsidian-outliner) */
