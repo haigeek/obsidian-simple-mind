@@ -1,7 +1,7 @@
 # Markdown Mind Map
 
 [![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](manifest.json)
-[![Obsidian](https://img.shields.io/badge/Obsidian-1.5.0%2B-7C3AED.svg)](https://obsidian.md)
+[![Obsidian](https://img.shields.io/badge/Obsidian-1.13.0%2B-7C3AED.svg)](https://obsidian.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 <p align="right">
@@ -56,7 +56,7 @@ mindmap: true
 
 ## 安装
 
-要求 **Obsidian 1.5.0+**。上架 Obsidian 官方社区插件市场后，可在 **设置 → 第三方插件** 中直接搜索 **Markdown Mind Map** 安装。
+要求 **Obsidian 1.13.0+**。上架 Obsidian 官方社区插件市场后，可在 **设置 → 第三方插件** 中直接搜索 **Markdown Mind Map** 安装。
 
 ### 手动安装
 

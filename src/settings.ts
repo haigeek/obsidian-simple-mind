@@ -1,7 +1,6 @@
 import {
   App,
   PluginSettingTab,
-  Setting,
   moment,
   type SettingDefinitionItem,
 } from "obsidian";
@@ -43,8 +42,7 @@ export class SimpleMindSettingTab extends PluginSettingTab {
 
   /**
    * 声明式设置定义：供 Obsidian 1.13+ 渲染设置面板并接入全局设置搜索。
-   * 低于 1.13.0 的客户端会回退调用下方的 display()。
-   */
+     */
   override getSettingDefinitions(): SettingDefinitionItem[] {
     return [
       {
@@ -153,118 +151,9 @@ export class SimpleMindSettingTab extends PluginSettingTab {
     }
     if (key === "language") {
       setLanguage(this.plugin.settings.language, moment.locale());
-      // 语言切换后立即重绘声明式设置面板（旧版本无 update 方法则忽略）
-      if (typeof this.update === "function") {
-        this.update();
-      }
+      // 语言切换后立即重绘声明式设置面板（minAppVersion 1.13.0+ 原生支持）
+      this.update();
     }
     await this.plugin.saveSettings();
-  }
-
-  /**
-   * 兼容 Obsidian 1.12 及更早版本的传统渲染方式。
-   */
-  override display(): void {
-    const { containerEl } = this;
-    containerEl.empty();
-
-    new Setting(containerEl)
-      .setName(t("settings.heading"))
-      .setHeading();
-
-    new Setting(containerEl)
-      .setName(t("settings.language.name"))
-      .setDesc(t("settings.language.desc"))
-      .addDropdown((dropdown) => {
-        dropdown
-          .addOption("auto", t("settings.langAuto"))
-          .addOption("en", "English")
-          .addOption("zh", "简体中文")
-          .setValue(this.plugin.settings.language)
-          .onChange(async (value) => {
-            await this.setControlValue(
-              "language",
-              value
-            );
-            this.display();
-          });
-      });
-
-    new Setting(containerEl)
-      .setName(t("settings.defaultTheme.name"))
-      .setDesc(t("settings.defaultTheme.desc"))
-      .addDropdown((dropdown) => {
-        for (const [id, label] of Object.entries(getThemeOptions())) {
-          dropdown.addOption(id, label);
-        }
-        dropdown
-          .setValue(this.plugin.settings.defaultTheme)
-          .onChange(async (value) => {
-            await this.setControlValue("defaultTheme", value);
-          });
-      });
-
-    new Setting(containerEl)
-      .setName(t("settings.defaultLayout.name"))
-      .setDesc(t("settings.defaultLayout.desc"))
-      .addDropdown((dropdown) => {
-        for (const [id, label] of Object.entries(getLayoutOptions())) {
-          dropdown.addOption(id, label);
-        }
-        dropdown
-          .setValue(this.plugin.settings.defaultLayout)
-          .onChange(async (value) => {
-            await this.setControlValue("defaultLayout", value);
-          });
-      });
-
-    new Setting(containerEl)
-      .setName(t("settings.autoOpen.name"))
-      .setDesc(t("settings.autoOpen.desc"))
-      .addToggle((toggle) => {
-        toggle
-          .setValue(this.plugin.settings.autoOpenFromFrontmatter)
-          .onChange(async (value) => {
-            await this.setControlValue("autoOpenFromFrontmatter", value);
-          });
-      });
-
-    new Setting(containerEl)
-      .setName(t("settings.pngScale.name"))
-      .setDesc(t("settings.pngScale.desc"))
-      .addDropdown((dropdown) => {
-        dropdown
-          .addOption("1", t("settings.scaleStandard"))
-          .addOption("2", t("settings.scaleHd"))
-          .addOption("3", t("settings.scaleUltra"))
-          .setValue(String(this.plugin.settings.exportPngScale))
-          .onChange(async (value) => {
-            await this.setControlValue("exportPngScale", value);
-          });
-      });
-
-    new Setting(containerEl)
-      .setName(t("settings.tabSize.name"))
-      .setDesc(t("settings.tabSize.desc"))
-      .addDropdown((dropdown) => {
-        dropdown
-          .addOption("2", t("settings.spaces", { n: "2" }))
-          .addOption("4", t("settings.spaces", { n: "4" }))
-          .setValue(String(this.plugin.settings.tabSize))
-          .onChange(async (value) => {
-            await this.setControlValue("tabSize", value);
-          });
-      });
-
-    new Setting(containerEl)
-      .setName(t("settings.compactLists.name"))
-      .setDesc(t("settings.compactLists.desc"))
-      .addToggle((toggle) => {
-        toggle
-          .setValue(this.plugin.settings.enableMubuMarkdownStyle)
-          .onChange(async (value) => {
-            await this.setControlValue("enableMubuMarkdownStyle", value);
-          });
-      });
   }
 }

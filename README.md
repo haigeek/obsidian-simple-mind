@@ -1,7 +1,7 @@
 # Markdown Mind Map
 
 [![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](manifest.json)
-[![Obsidian](https://img.shields.io/badge/Obsidian-1.5.0%2B-7C3AED.svg)](https://obsidian.md)
+[![Obsidian](https://img.shields.io/badge/Obsidian-1.13.0%2B-7C3AED.svg)](https://obsidian.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 <p align="right">
@@ -57,7 +57,7 @@ mindmap: true
 
 ## Installation
 
-Requires **Obsidian 1.5.0+**. Once listed on the Obsidian Community Plugins directory, you can install **Markdown Mind Map** directly from **Settings → Community plugins**.
+Requires **Obsidian 1.13.0+**. Once listed on the Obsidian Community Plugins directory, you can install **Markdown Mind Map** directly from **Settings → Community plugins**.
 
 ### Manual installation
 

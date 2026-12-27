@@ -25,7 +25,7 @@
 
 1. **实测 Obsidian 桌面端与移动端**：
    - 当前 `manifest.json` 中 `isDesktopOnly: false`，代码未使用 Node/Electron API，理论上支持移动端；上架后移动端用户也能安装，建议先在手机/平板上实测交互和性能。若只支持桌面，将其改为 `true`。
-   - 确认 `minAppVersion: "1.5.0"` 下所有 API 可用（若不确认兼容的最低版本，可改成你当前使用的最新稳定版号）。
+   - 确认 `minAppVersion: "1.13.0"` 满足全部 API 要求（当前采用声明式设置 API，最低需要 Obsidian 1.13.0）。
 2. **多语言界面（已支持）**：插件内置 `src/i18n.ts`，支持英文与简体中文，默认按 `moment.locale()` 跟随 Obsidian 界面语言（非中文环境自动显示英文），并提供手动语言切换设置。
 3. **仓库保持公开**：审核人员需要能访问 GitHub 源码。
 

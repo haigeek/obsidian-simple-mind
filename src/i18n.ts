@@ -49,7 +49,6 @@ const en = {
   "notice.exportPngFailed":
     "PNG export failed. Check the developer console for details.",
 
-  "settings.heading": "Markdown Mind Map Settings",
   "settings.language.name": "Language",
   "settings.language.desc":
     'Interface language of the plugin. "Auto" follows Obsidian\'s interface language. Command palette names update after reloading the plugin.',
@@ -129,7 +128,6 @@ const zh: Record<TranslationKey, string> = {
   "notice.exportSvgFailed": "导出 SVG 失败，请查看控制台日志",
   "notice.exportPngFailed": "导出 PNG 失败，请查看控制台日志",
 
-  "settings.heading": "Markdown Mind Map 设置",
   "settings.language.name": "界面语言",
   "settings.language.desc":
     "插件界面语言。选择“跟随 Obsidian”时自动匹配软件界面语言；修改后命令面板名称会在重新加载插件后更新。",
