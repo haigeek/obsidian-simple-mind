@@ -44,7 +44,7 @@ export class CanvasTextMeasurer implements TextMeasurer {
   constructor() {
     if (typeof document !== "undefined") {
       try {
-        const canvas = document.createElement("canvas");
+        const canvas = createEl("canvas");
         this.ctx = canvas.getContext("2d");
       } catch {
         this.ctx = null;

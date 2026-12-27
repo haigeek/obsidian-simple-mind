@@ -109,7 +109,7 @@ export class MindMapView extends FileView {
     // Quick header action to switch back to Markdown editing
     this.addAction("pencil", "编辑 Markdown 文档", () => {
       if (this.file) {
-        this.plugin.switchMindMapLeafToMarkdown(this.leaf, this.file);
+        void this.plugin.switchMindMapLeafToMarkdown(this.leaf, this.file);
       }
     });
 
@@ -144,7 +144,7 @@ export class MindMapView extends FileView {
         e.stopPropagation();
         const lineAttr = nodeEl.getAttribute("data-line");
         const line = lineAttr ? parseInt(lineAttr, 10) : 0;
-        this.plugin.jumpToMarkdownLine(
+        void this.plugin.jumpToMarkdownLine(
           this.leaf,
           this.file,
           Number.isNaN(line) ? 0 : line
@@ -232,7 +232,7 @@ export class MindMapView extends FileView {
     const editBtn = this.createToolbarButton(editGroup, "pencil", "编辑文档");
     editBtn.addEventListener("click", () => {
       if (this.file) {
-        this.plugin.switchMindMapLeafToMarkdown(this.leaf, this.file);
+        void this.plugin.switchMindMapLeafToMarkdown(this.leaf, this.file);
       }
     });
 
@@ -244,7 +244,7 @@ export class MindMapView extends FileView {
     );
     splitBtn.addEventListener("click", () => {
       if (this.file) {
-        this.plugin.openMarkdownSplitForFile(this.file);
+        void this.plugin.openMarkdownSplitForFile(this.file);
       }
     });
 
@@ -584,7 +584,7 @@ export class MindMapView extends FileView {
     const svgEl = renderMindMapToSvgElement(layout, theme);
     this.canvasWrapEl.appendChild(svgEl);
 
-    const viewportEl = svgEl.querySelector(".sm-viewport") as SVGGElement | null;
+    const viewportEl = svgEl.querySelector<SVGGElement>(".sm-viewport");
     if (viewportEl) {
       this.viewportController.attach(
         svgEl,

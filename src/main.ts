@@ -36,18 +36,17 @@ export default class SimpleMindPlugin extends Plugin {
       id: "toggle-mindmap-view",
       name: "切换脑图预览 / 返回 Markdown",
       checkCallback: (checking) => {
-        const leaf = this.app.workspace.activeLeaf;
-        if (!leaf) return false;
-        const view = leaf.view;
-        if (view instanceof MindMapView && view.file) {
+        const mmView = this.app.workspace.getActiveViewOfType(MindMapView);
+        if (mmView && mmView.file) {
           if (!checking) {
-            void this.switchMindMapLeafToMarkdown(leaf, view.file);
+            void this.switchMindMapLeafToMarkdown(mmView.leaf, mmView.file);
           }
           return true;
         }
-        if (view instanceof MarkdownView && view.file) {
+        const mdView = this.app.workspace.getActiveViewOfType(MarkdownView);
+        if (mdView && mdView.file) {
           if (!checking) {
-            void this.openFileAsMindMap(view.file, "replace", leaf);
+            void this.openFileAsMindMap(mdView.file, "replace", mdView.leaf);
           }
           return true;
         }
@@ -138,10 +137,10 @@ export default class SimpleMindPlugin extends Plugin {
       })
     );
     this.registerEvent(
-      this.app.workspace.on("file-open", () => {
-        const leaf = this.app.workspace.activeLeaf;
-        if (leaf) {
-          this.maybeAutoOpenMindMap(leaf);
+      this.app.workspace.on("file-open", (file) => {
+        const mdView = this.app.workspace.getActiveViewOfType(MarkdownView);
+        if (mdView && file && mdView.file?.path === file.path) {
+          this.maybeAutoOpenMindMap(mdView.leaf);
         }
       })
     );
@@ -162,8 +161,11 @@ export default class SimpleMindPlugin extends Plugin {
   }
 
   async loadSettings(): Promise<void> {
-    const loaded = (await this.loadData()) as Partial<SimpleMindSettings> | null;
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded ?? {});
+    const loaded: unknown = await this.loadData();
+    this.settings =
+      loaded && typeof loaded === "object"
+        ? Object.assign({}, DEFAULT_SETTINGS, loaded)
+        : { ...DEFAULT_SETTINGS };
   }
 
   async saveSettings(): Promise<void> {
@@ -197,7 +199,8 @@ export default class SimpleMindPlugin extends Plugin {
       return false;
     }
     const cache = this.app.metadataCache.getFileCache(file);
-    const val = cache?.frontmatter?.mindmap;
+    const frontmatter: Record<string, unknown> | undefined = cache?.frontmatter;
+    const val = frontmatter?.mindmap;
     return val === true || val === "true";
   }
 
@@ -337,11 +340,14 @@ export default class SimpleMindPlugin extends Plugin {
       if (!actionsEl) continue;
       if (actionsEl.querySelector(`.${HEADER_ACTION_CLASS}`)) continue;
 
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `clickable-icon view-action ${HEADER_ACTION_CLASS}`;
-      btn.setAttribute("aria-label", "分栏预览脑图");
-      btn.setAttribute("title", "分栏预览脑图 (按住 Cmd/Ctrl 单页切换)");
+      const btn = createEl("button", {
+        cls: `clickable-icon view-action ${HEADER_ACTION_CLASS}`,
+        attr: {
+          type: "button",
+          "aria-label": "分栏预览脑图",
+          title: "分栏预览脑图 (按住 Cmd/Ctrl 单页切换)",
+        },
+      });
       setIcon(btn, "git-fork");
 
       btn.addEventListener("click", (e) => {
